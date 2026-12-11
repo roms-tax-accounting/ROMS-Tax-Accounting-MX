@@ -485,40 +485,53 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 <section class="ledger" id="imss-simulador">
   <div class="wrap">
-    <div class="rail"><div class="rail-inner"><p class="label">Simulador</p><p class="cite"><b>Arts. 71–74 LSS</b><br>Prima de riesgo de trabajo<br>Salario mínimo 2026<br>$315.04 diarios</p></div></div>
+    <div class="rail"><div class="rail-inner"><p class="label">Simulador</p><p class="cite"><b>Arts. 25, 71–74, 106–168 LSS</b><br>Reglamento para trabajadores de la construcción<br>UMA 2026 $117.31 · SM $315.04</p></div></div>
     <div>
       <div class="sec-head">
         <h2>Aportaciones patronales <em>IMSS e Infonavit</em></h2>
-        <p>Calcula la carga social patronal según el giro y la clase de riesgo de trabajo de tu empresa.</p>
+        <p>Calcula la carga social patronal de trabajadores permanentes, eventuales y eventuales de la construcción, ramo por ramo, con las tasas de 2026.</p>
       </div>
       <div class="sheet">
         <div class="sheet-in">
+          <div class="field"><label for="imss-tipo">Tipo de trabajador</label>
+            <select id="imss-tipo" onchange="cambiarTipoIMSS()">
+              <option value="permanente">Permanente (tiempo indeterminado)</option>
+              <option value="eventual">Eventual (por obra o tiempo determinado)</option>
+              <option value="construccion">Eventual de la construcción (por obra)</option>
+            </select>
+          </div>
           <div class="field"><label for="imss-clase">Giro empresarial / clase de riesgo</label>
             <select id="imss-clase" onchange="calcularCuotasIMSS()">
               <option value="0.0054355">Clase I · Oficinas, consultoría, escuelas · 0.54%</option>
               <option value="0.0113065">Clase II · Comercio minorista, almacenes · 1.13%</option>
               <option value="0.0259840">Clase III · Alimentos, confección, talleres · 2.60%</option>
               <option value="0.0465325">Clase IV · Transporte, metalmecánica, química · 4.65%</option>
-              <option value="0.0758875" selected>Clase V · Construcción, estructuras, minería · 7.59%</option>
+              <option value="0.0758875">Clase V · Construcción, estructuras, minería · 7.59%</option>
             </select>
           </div>
           <div class="row-2">
-            <div class="field"><label for="imss-empleados">Empleados</label><input type="number" id="imss-empleados" value="5" min="1" step="1" inputmode="numeric" oninput="calcularCuotasIMSS()"></div>
+            <div class="field"><label for="imss-empleados">Trabajadores</label><input type="number" id="imss-empleados" value="5" min="1" step="1" inputmode="numeric" oninput="calcularCuotasIMSS()"></div>
             <div class="field money"><label for="imss-sueldo-diario">Sueldo diario</label><input type="number" id="imss-sueldo-diario" value="400" min="315.04" step="0.01" inputmode="decimal" oninput="calcularCuotasIMSS()"></div>
           </div>
+          <div class="field" id="imss-dias-campo" hidden><label for="imss-dias">Días trabajados en el mes (por trabajador)</label><input type="number" id="imss-dias" value="15" min="1" max="31" step="1" inputmode="numeric" oninput="calcularCuotasIMSS()"></div>
           <p class="warn" id="imss-aviso" hidden></p>
-          <p class="note"><strong>Construcción (Clase V):</strong> al inscribirse, las constructoras pagan la prima media de la Clase V (7.58875%, art. 73 LSS); después se ajusta cada año según su siniestralidad, hasta un tope de 15%. El costo social adicional puede llegar a 38%–42% sobre la nómina.</p>
+          <p class="note" id="imss-nota"></p>
         </div>
         <div class="sheet-out" aria-live="polite">
-          <p class="out-title">Desglose patronal mensual estimado</p>
+          <p class="out-title" id="imss-titulo">Desglose patronal mensual estimado</p>
           <div class="lines">
-            <div><span>Nómina bruta mensual</span><span id="res-imss-nomina">$0.00</span></div>
-            <div><span>Seguro de riesgo de trabajo</span><span id="res-imss-riesgo">$0.00</span></div>
-            <div><span>IMSS + RCV + Infonavit 5%</span><span id="res-imss-general">$0.00</span></div>
-            <div class="total"><span>Carga social total</span><span id="res-imss-total">$0.00</span></div>
+            <div><span>Nómina del periodo</span><span id="res-imss-nomina">$0.00</span></div>
+            <div><span>Salario base de cotización diario</span><span id="res-imss-sbc">$0.00</span></div>
+            <div><span>Riesgo de trabajo</span><span id="res-imss-riesgo">$0.00</span></div>
+            <div><span>Enfermedad y maternidad</span><span id="res-imss-eym">$0.00</span></div>
+            <div><span>Invalidez y vida + guarderías</span><span id="res-imss-ivg">$0.00</span></div>
+            <div><span>Retiro, cesantía y vejez</span><span id="res-imss-rcv">$0.00</span></div>
+            <div><span>Infonavit 5%</span><span id="res-imss-info">$0.00</span></div>
+            <div class="total"><span>Carga social patronal</span><span id="res-imss-total">$0.00</span></div>
           </div>
+          <p class="fine" id="res-imss-detalle"></p>
           <a class="btn btn-primary" href="https://wa.me/524793900639?text=Hola,%20me%20gustar%C3%ADa%20una%20cotizaci%C3%B3n%20exacta%20de%20n%C3%B3mina%20e%20IMSS%20para%20mi%20empresa" target="_blank" rel="noopener noreferrer">Solicitar emisión SUA / SIPARE exacta</a>
-          <p class="fine">Salario mínimo 2026: $315.04 diarios; $440.87 en la Zona Libre de la Frontera Norte.</p>
+          <p class="fine">Estimación con SBC integrado con prestaciones mínimas de ley (factor 1.0493: aguinaldo 15 días, 12 días de vacaciones y prima vacacional 25%). Tasas y CEAV progresiva 2026.</p>
         </div>
       </div>
     </div>
@@ -766,21 +779,63 @@ function calcularImpuestosResico() {
   else v.textContent = 'Con este nivel de gastos, PFAE podría convenirte. Revisemos tu caso.';
 }
 
-// IMSS por prima de riesgo
+// IMSS por tipo de trabajador (tasas 2026)
+const UMA_2026 = 117.31;
+const NOTAS_IMSS = {
+  permanente: '<strong>Permanentes:</strong> cotizan todos los días del mes, aunque falten; en ausencias sin goce de hasta 7 días seguidos se sigue pagando enfermedad y maternidad (art. 31 LSS).',
+  eventual: '<strong>Eventuales:</strong> se dan de alta con contrato por obra o tiempo determinado y cotizan solo por los días que trabajan. Tienen los mismos seguros que un permanente; la diferencia es el periodo cotizado y el aviso de baja al terminar.',
+  construccion: '<strong>Construcción por obra:</strong> cada obra se registra en el SIROC antes de iniciar, se reportan altas y bajas por obra y la prima de riesgo de una constructora nueva es la media de la Clase V (7.58875%). Si no hay registros de nómina, el IMSS puede determinar las cuotas con base en el costo de mano de obra de la construcción.'
+};
+function cambiarTipoIMSS() {
+  const tipo = $('imss-tipo').value;
+  $('imss-dias-campo').hidden = tipo === 'permanente';
+  if (tipo === 'construccion') $('imss-clase').value = '0.0758875';
+  calcularCuotasIMSS();
+}
+function tasaCEAV(sbc) {
+  const v = sbc / UMA_2026;
+  if (sbc <= SM_2026) return 0.0315;
+  if (v <= 1.5) return 0.03676;
+  if (v <= 2) return 0.04851;
+  if (v <= 2.5) return 0.05556;
+  if (v <= 3) return 0.06026;
+  if (v <= 3.5) return 0.06361;
+  if (v <= 4) return 0.06613;
+  return 0.07513;
+}
 function calcularCuotasIMSS() {
+  const tipo = $('imss-tipo').value;
   const prima = parseFloat($('imss-clase').value) || 0.0054355;
-  const empleados = parseInt($('imss-empleados').value) || 0;
+  const n = Math.max(0, parseInt($('imss-empleados').value) || 0);
   const sueldo = parseFloat($('imss-sueldo-diario').value) || 0;
+  const dias = tipo === 'permanente' ? 30.4 : Math.min(31, Math.max(1, parseInt($('imss-dias').value) || 1));
   const aviso = $('imss-aviso');
   aviso.hidden = !(sueldo > 0 && sueldo < SM_2026);
   aviso.textContent = `El sueldo diario no puede ser menor al salario mínimo 2026 ($${SM_2026}).`;
-  const nomina = empleados * sueldo * 30;
-  const riesgo = nomina * prima;
-  const general = nomina * 0.255; // IMSS fijo + RCV + 5% Infonavit (estimado)
+  $('imss-nota').innerHTML = NOTAS_IMSS[tipo];
+  const sbc = Math.min(sueldo * 1.0493, UMA_2026 * 25);   // tope 25 UMA
+  const base = sbc * dias * n;
+  const riesgo = base * prima;
+  const exced = Math.max(0, sbc - 3 * UMA_2026) * dias * n;
+  const eym = UMA_2026 * 0.204 * dias * n + exced * 0.011 + base * (0.007 + 0.0105);
+  const ivg = base * (0.0175 + 0.01);
+  const rcv = base * (0.02 + tasaCEAV(sbc));
+  const info = base * 0.05;
+  const total = riesgo + eym + ivg + rcv + info;
+  const nomina = sueldo * dias * n;
+  const obrera = sueldo <= SM_2026 ? 0 : exced * 0.004 + base * (0.0025 + 0.00375 + 0.00625 + 0.01125);
+  $('imss-titulo').textContent = tipo === 'permanente' ? 'Desglose patronal mensual estimado' : `Desglose patronal por ${dias} días trabajados`;
   $('res-imss-nomina').textContent = pesos(nomina);
+  $('res-imss-sbc').textContent = pesos(sbc);
   $('res-imss-riesgo').textContent = pesos(riesgo);
-  $('res-imss-general').textContent = pesos(general);
-  $('res-imss-total').textContent = pesos(riesgo + general);
+  $('res-imss-eym').textContent = pesos(eym);
+  $('res-imss-ivg').textContent = pesos(ivg);
+  $('res-imss-rcv').textContent = pesos(rcv);
+  $('res-imss-info').textContent = pesos(info);
+  $('res-imss-total').textContent = pesos(total);
+  const pct = nomina > 0 ? (total / nomina * 100).toFixed(1) : '0.0';
+  const porDia = n > 0 ? total / (dias * n) : 0;
+  $('res-imss-detalle').textContent = `Equivale al ${pct}% de la nómina (${pesos(porDia)} por trabajador y día). Cuota obrera a retener: ${sueldo <= SM_2026 ? 'la paga el patrón (salario mínimo, art. 36 LSS)' : pesos(obrera)}.`;
 }
 
 // Finiquito (LFT)

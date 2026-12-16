@@ -80,8 +80,52 @@ const portada = `<div class="s" style="width:1920px;height:1080px;padding:110px 
   <img src="${IMG('logo_completo_claro.png')}" style="width:640px;height:auto">
  </div></div>`;
 
+// Servicios (1080x1080), uno por servicio del sitio
+const servicios = [
+ { id: 'contabilidad-resico', icon: 'calculator', kicker: 'Personas físicas', title: 'Contabilidad y *RESICO*',
+   items: ['Contabilidad mensual y cálculo de ISR e IVA', 'Declaraciones de RESICO y actividad empresarial', 'Revisión para evitar discrepancias con el SAT'] },
+ { id: 'personas-morales', icon: 'building-2', kicker: 'Empresas', title: 'Personas *morales*',
+   items: ['Contabilidad y declaraciones de tu empresa', 'Coeficiente de utilidad y pagos provisionales', 'Asesoría corporativa para decidir con números'] },
+ { id: 'nomina-imss', icon: 'users', kicker: 'Patrones', title: 'Nómina e *IMSS*',
+   items: ['Nómina timbrada y cálculo anual de ISR', 'Cuotas patronales con SUA y SIPARE', 'Aguinaldo, finiquitos y prima de riesgo'] },
+ { id: 'defensa-fiscal', icon: 'shield-check', kicker: 'Blindaje fiscal', title: 'Defensa y *materialidad*',
+   items: ['Expedientes de materialidad de tus operaciones', 'Atención a requerimientos y revisiones del SAT', 'Trámites ante SATEG, IMSS y licencias en León'] },
+ { id: 'declaracion-anual', icon: 'calendar-check', kicker: 'Personas físicas', title: 'Declaración *anual*',
+   items: ['Asalariados, actividad empresarial y arrendamiento', 'Revisión de deducciones personales y retenciones', 'Preparación desde enero, sin prisas en abril'] },
+ { id: 'llc-estados-unidos', icon: 'globe', kicker: 'Expansión global', title: 'LLC en *Estados Unidos*',
+   items: ['Constitución, EIN y cuenta bancaria empresarial', 'Reportes Form 1120 y 5472 ante el IRS', 'Estrategia para evitar doble tributación'] },
+ { id: 'comercio-exterior', icon: 'ship', kicker: 'Importación y exportación', title: 'Comercio *exterior*',
+   items: ['Alta en el Padrón de Importadores', 'Validación de pedimentos e Incoterms', 'Acreditamiento de IVA en importaciones'] },
+ { id: 'asesoria-presencial', icon: 'coffee', kicker: 'Asesoría en León', title: 'Asesoría fiscal *presencial*',
+   items: ['Una hora, en una cafetería de tu zona o en tu domicilio', 'Fiscal, contable o financiera, según lo que necesites', 'Pagas al terminar; agenda en mi página'] },
+];
+const CHK = ICON('circle-check', 40, 1.8);
+const servicio = (s, i) => { const dark = i % 2 === 0; return `<div class="s ${dark ? '' : 'light'}" style="width:1080px;height:1080px;padding:72px 76px">
+ <div class="dots"></div>
+ <div style="position:relative;height:100%;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+   <img src="${IMG(dark ? 'logo_monograma_claro.png' : 'logo_monograma_oscuro.png')}" style="height:104px;width:auto">
+   <div class="ring" style="width:200px;height:200px;margin:38px 38px 0 0">${ICON(s.icon, 96)}</div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px">
+   <p class="kicker">${s.kicker}</p><h1 style="font-size:104px">${md(s.title)}</h1><div class="rule"></div>
+   <div style="display:grid;gap:22px">${s.items.map(t => `<div style="display:flex;gap:20px;align-items:center;font:400 34px/1.35 PJ"><span style="color:${dark ? '#f87171' : '#c81e1e'};flex:none;display:flex">${CHK}</span><span>${t}</span></div>`).join('')}</div>
+  </div>
+  <div class="foot"><span><b>L.C.F. Odet Romero</b> · León, Guanajuato</span><span>479 390 0639</span></div>
+ </div></div>`; };
+
 (async () => {
   const out = process.argv[2]; fs.mkdirSync(out, { recursive: true });
+  if (process.argv[3] === 'servicios') {
+    const b = await chromium.launch();
+    for (const [i, s] of servicios.entries()) {
+      const p = await b.newPage({ viewport: { width: 1080, height: 1080 } });
+      await p.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${servicio(s, i)}</body></html>`);
+      await p.evaluate(() => document.fonts.ready);
+      await p.screenshot({ path: path.join(out, `servicio-${i + 1}-${s.id}.png`) }); await p.close();
+    }
+    await b.close(); console.log('ok'); return;
+  }
   const b = await chromium.launch();
   const shot = async (html, w, h, name) => {
     const p = await b.newPage({ viewport: { width: w, height: h } });

@@ -1,0 +1,26 @@
+[
+ {
+  "id": "ene-07-reel",
+  "size": "reel",
+  "slides": [
+   {"kicker": "Calendario 2027", "title": "4 fechas para *arrancar* el año", "bgIcon": "calendar-days"},
+   {"big": "1 ene", "h2": "Salario mínimo de *$348.12* y jornada de 46 horas"},
+   {"big": "18 ene", "h2": "Declaración de *diciembre*, IMSS e INFONAVIT"},
+   {"big": "1 feb", "h2": "Entra en vigor la *UMA 2027*"},
+   {"big": "31 mar", "h2": "Vence la anual de *personas morales*"},
+   {"title": "¿Te ayudo con tu *calendario*?", "body": "Escríbeme · 479 390 0639"}
+  ]
+ },
+ {
+  "id": "ene-21-reel",
+  "size": "reel",
+  "slides": [
+   {"kicker": "Finanzas de tu negocio", "title": "La cuesta de enero también es *fiscal*", "bgIcon": "trending-down"},
+   {"n": "01", "h2": "Una cuenta *solo* para impuestos"},
+   {"n": "02", "h2": "Aparta un *porcentaje* de cada cobro"},
+   {"n": "03", "h2": "Paga tus declaraciones *a tiempo*"},
+   {"n": "04", "h2": "Revisa tu *flujo* cada semana"},
+   {"title": "¿Armamos tu *plan*?", "body": "Escríbeme · 479 390 0639"}
+  ]
+ }
+]

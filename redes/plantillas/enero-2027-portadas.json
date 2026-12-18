@@ -1,0 +1,16 @@
+[
+ {
+  "id": "ene-14-reel-portada",
+  "size": "reel",
+  "slides": [
+   {"kicker": "Reel", "title": "¿Te conviene el *IVA de 7%* en RESICO?", "body": "Odet Romero · Contadora en León", "bgIcon": "scale"}
+  ]
+ },
+ {
+  "id": "ene-28-reel-portada",
+  "size": "reel",
+  "slides": [
+   {"kicker": "Reel", "title": "Me llegó un mensaje del *SAT*: ¿y ahora?", "body": "Odet Romero · Contadora en León", "bgIcon": "mail-warning"}
+  ]
+ }
+]
